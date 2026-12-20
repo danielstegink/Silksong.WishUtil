@@ -28,6 +28,8 @@ namespace WishUtil.HarmonyPatches
             //WishUtil.instance.Log($"{questType.name}: {questType.textColor}");
             //questType = QuestManager.GetQuest("Steel Sentinel").QuestType;
             //WishUtil.instance.Log($"{questType.name}: {questType.textColor}");
+            //questType = QuestManager.GetQuest("Bay Linecaster").QuestType;
+            //WishUtil.instance.Log($"{questType.name}: {questType.textColor}");
 
             foreach (CustomQuest quest in QuestData.quests.Values)
             {

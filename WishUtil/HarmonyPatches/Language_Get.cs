@@ -9,11 +9,6 @@ namespace WishUtil.HarmonyPatches
         [HarmonyPostfix]
         public static void Postfix(ref string key, ref string sheetTitle, ref string __result)
         {
-            //if (key.Equals("QUEST_DESC"))
-            //{
-            //    WishUtil.instance.Log($"Getting quest description for {sheetTitle}");
-            //}
-
             foreach (CustomQuest quest in QuestData.quests.Values)
             {
                 if (sheetTitle.Equals(quest.inventoryDescription.Sheet) &&

@@ -1,5 +1,6 @@
 using BepInEx;
 using HarmonyLib;
+using UnityEngine;
 using WishUtil.Test;
 
 namespace WishUtil;
@@ -28,26 +29,28 @@ public partial class WishUtil : BaseUnityPlugin
 
         if (TestData.testMode)
         {
-            TestData.deliveryTest = new DeliveryTest();
+            TestData.deliveryTest = ScriptableObject.CreateInstance<DeliveryTest>();
             QuestData.AddQuest(TestData.deliveryTest);
-            TestData.donateTest = new DonateTest();
+            TestData.donateTest = ScriptableObject.CreateInstance<DonateTest>();
             QuestData.AddQuest(TestData.donateTest);
-            TestData.gatherTest = new GatherTest();
+            TestData.gatherTest = ScriptableObject.CreateInstance<GatherTest>();
             QuestData.AddQuest(TestData.gatherTest);
-            TestData.grandHuntTest = new GrandHuntTest();
+            TestData.grandHuntTest = ScriptableObject.CreateInstance<GrandHuntTest>();
             QuestData.AddQuest(TestData.grandHuntTest);
-            TestData.huntTest = new HuntTest();
+            TestData.huntTest = ScriptableObject.CreateInstance<HuntTest>();
             QuestData.AddQuest(TestData.huntTest);
-            TestData.learnTest = new LearnTest();
+            TestData.learnTest = ScriptableObject.CreateInstance<LearnTest>();
             QuestData.AddQuest(TestData.learnTest);
-            TestData.sprintTest = new SprintTest();
+            TestData.sprintTest = ScriptableObject.CreateInstance<SprintTest>();
             QuestData.AddQuest(TestData.sprintTest);
-            TestData.steelTest = new SteelTest();
+            TestData.steelTest = ScriptableObject.CreateInstance<SteelTest>();
             QuestData.AddQuest(TestData.steelTest);
-            TestData.wayfarerTest = new WayfarerTest();
+            TestData.wayfarerTest = ScriptableObject.CreateInstance<WayfarerTest>();
             QuestData.AddQuest(TestData.wayfarerTest);
-            TestData.witnessTest = new WitnessTest();
+            TestData.witnessTest = ScriptableObject.CreateInstance<WitnessTest>();
             QuestData.AddQuest(TestData.witnessTest);
+            TestData.catchTest = ScriptableObject.CreateInstance<CatchTest>();
+            QuestData.AddQuest(TestData.catchTest);
         }
     }
 

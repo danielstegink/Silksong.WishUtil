@@ -14,27 +14,20 @@ namespace WishUtil.Test
             }
 
             TestData.killCount++;
-            TestData.deliveryTest.Update();
-            TestData.donateTest.Update();
-            TestData.gatherTest.Update();
-            TestData.grandHuntTest.Update();
-            TestData.huntTest.Update();
-            TestData.learnTest.Update();
-            TestData.sprintTest.Update();
-            TestData.steelTest.Update();
-            TestData.wayfarerTest.Update();
-            TestData.witnessTest.Update();
 
             if (TestData.killCount > 2)
             {
-                if (!TestData.deliveryTest.IsAccepted)
-                {
-                    TestData.deliveryTest.Accept();
-                }
-                else
-                {
-                    TestData.deliveryTest.Update();
-                }
+                AcceptQuest(TestData.deliveryTest);
+                AcceptQuest(TestData.donateTest);
+                AcceptQuest(TestData.gatherTest);
+                AcceptQuest(TestData.grandHuntTest);
+                AcceptQuest(TestData.huntTest);
+                AcceptQuest(TestData.learnTest);
+                AcceptQuest(TestData.sprintTest);
+                AcceptQuest(TestData.steelTest);
+                AcceptQuest(TestData.wayfarerTest);
+                AcceptQuest(TestData.witnessTest);
+                AcceptQuest(TestData.catchTest);
             }
 
             if (TestData.killCount > 4)
@@ -85,6 +78,27 @@ namespace WishUtil.Test
             if (TestData.killCount > 13)
             {
                 TestData.witnessTest.Complete();
+            }
+
+            if (TestData.killCount > 14)
+            {
+                TestData.catchTest.Complete();
+            }
+        }
+
+        /// <summary>
+        /// Triggers acceptance of the test quest (if applicable)
+        /// </summary>
+        /// <param name="testQuest"></param>
+        private static void AcceptQuest(TestQuest testQuest)
+        {
+            if (!testQuest.IsAccepted)
+            {
+                testQuest.Accept();
+            }
+            else if (!testQuest.IsCompleted)
+            {
+                testQuest.Update();
             }
         }
     }

@@ -22,12 +22,13 @@ namespace WishUtil
         /// <param name="name">In-game ID for the Wish</param>
         /// <param name="displayName">The name displayed in the Task journal</param>
         /// <param name="location">The location where the Wish is acquired. Putting Pharloom should be sufficent.</param>
-        public CustomQuest(string name, LocalisedString displayName, LocalisedString location)
+        /// <param name="description">Placeholder for Wish description (required, but overridden by GetDescription)</param>
+        public CustomQuest(string name, LocalisedString displayName, LocalisedString location, LocalisedString description)
         {
             this.name = name;
             this.displayName = displayName;
             this.location = location;
-            inventoryDescription = new LocalisedString($"Mods.{WishUtil.Id}", "QUEST_DESC");
+            inventoryDescription = description;
 
             overrideFontSize = new TeamCherry.SharedUtils.OverrideFloat()
             {

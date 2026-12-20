@@ -19,6 +19,7 @@ namespace WishUtil
         Sprint,
         Witness,
         Steel,
+        Catch
     }
             
     public static class GetQuestType
@@ -43,6 +44,7 @@ namespace WishUtil
             { QuestTypeEnum.Sprint, new Color(0.358f, 0.590f, 0.783f) },
             { QuestTypeEnum.Witness, new Color(1.000f, 0.600f, 0.278f) },
             { QuestTypeEnum.Steel, new Color(0.750f, 0.750f, 0.750f) },
+            { QuestTypeEnum.Catch, new Color(0.408f, 0.859f, 0.846f) },
         };
 
         /// <summary>

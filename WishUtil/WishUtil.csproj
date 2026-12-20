@@ -12,9 +12,6 @@
     <AnalysisMode>recommended</AnalysisMode>
     <!-- Ignore warning about processor architecture mismatch with PlayMaker ConditionalExpression -->
     <NoWarn>$(NoWarn);MSB3270</NoWarn>
-    <RestorePackagesWithLockFile>True</RestorePackagesWithLockFile>
-    <!-- CI environment variable is automatically set by GitHub actions -->
-    <RestoreLockedMode Condition="'$(CI)' == 'true'">True</RestoreLockedMode>
     <!--Allow access of private members at runtime.-->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!--Shortens and anonymizes paths in debug symbols relative to the project directory. Breakpoints will not work, however.-->
@@ -30,7 +27,7 @@
     <EmbeddedResource Include="Resources\*\*.png" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="..\languages\en.json" Link="Deployment\en.json" />
+    <Content Include="..\languages\en.json" Link="Deployment\Languages\en.json" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="BepInEx.Analyzers" Version="1.0.8" PrivateAssets="all" />
@@ -80,7 +77,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Deployment\" />
+    <Folder Include="Deployment\Languages\" />
+    <Folder Include="Resources\Catch\" />
   </ItemGroup>
   <Target Name="CopyAndPackageMod" AfterTargets="PostBuildEvent">
     <ItemGroup>

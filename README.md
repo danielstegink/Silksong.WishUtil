@@ -9,7 +9,8 @@ inheriting from CustomQuest.
 The constructor will need to pass in a name that 
 serves as your Wish's in-game ID, as well as 
 LocalisedStrings for the Wish's display name and 
-location.
+location. A placeholder for the description is also
+required by the game.
 
 Your object will also need to override 3 properites:
 - GiveAtStart tells the game whether or not to assign 
