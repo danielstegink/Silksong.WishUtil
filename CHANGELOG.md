@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.1
+- Deployment bug fix
+
 ## 1.1.0
 - Moved icons into an asset bundle
 - Added tag so comments should be visible to calling programs
