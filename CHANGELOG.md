@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.2
+- Disabled test mode
+
 ## 1.1.1
 - Deployment bug fix
 
