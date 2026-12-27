@@ -21,18 +21,15 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Description>This is a library for adding custom Wishes to Hollow Knight: Silksong.</Description>
     <RepositoryUrl>https://github.com/danielstegink/Silksong.WishUtil</RepositoryUrl>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <!--<DllPath>..\..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Hollow Knight Silksong\Hollow Knight Silksong_Data\Managed</DllPath>-->
   </PropertyGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Resources\*\*.png" />
-  </ItemGroup>
   <ItemGroup>
     <Content Include="..\languages\en.json" Link="Deployment\Languages\en.json" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="BepInEx.Analyzers" Version="1.0.8" PrivateAssets="all" />
     <PackageReference Include="BepInEx.Core" Version="5.4.21" />
-    <PackageReference Include="DanielSteginkUtils" Version="4.1.1" />
     <PackageReference Include="HarmonyX" Version="2.9.0" />
     <PackageReference Include="Hamunii.BepInEx.AutoPlugin" Version="2.1.0" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Unity.Analyzers" Version="1.26.0" PrivateAssets="all" />
@@ -78,7 +75,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Deployment\Languages\" />
-    <Folder Include="Resources\Catch\" />
   </ItemGroup>
   <Target Name="CopyAndPackageMod" AfterTargets="PostBuildEvent">
     <ItemGroup>
@@ -86,14 +82,18 @@
       <Binaries Include="$(TargetDir)/$(TargetName).pdb" LocalDir="/" PackDir="/" />
       <Binaries Include="$(ProjectDir)/../languages/*.json" LocalDir="/languages" PackDir="languages" />
       <Binaries Include="$(ProjectDir)/../languages/*.json" PackDir="/plugins/languages/" />
+      <Assets Include="Resources/questIcons" LocalDir="Resources" PackDir="assets" />
+      <Assets Include="Resources/questIcons" PackDir="/plugins/assets/" />
     </ItemGroup>
     <PropertyGroup>
       <ThunderstoreDir>$(ProjectDir)/../thunderstore</ThunderstoreDir>
     </PropertyGroup>
     <Copy SourceFiles="@(Binaries)" DestinationFolder="$(SilksongFolder)/BepInEx/plugins/danielstegink-$(AssemblyTitle)/%(Binaries.LocalDir)" Condition="'$(SilksongFolder)' != '' And Exists('$(SilksongFolder)')" />
+    <Copy SourceFiles="@(Assets)" DestinationFolder="$(SilksongFolder)/BepInEx/plugins/danielstegink-$(AssemblyTitle)/%(Assets.LocalDir)" Condition="'$(SilksongFolder)' != '' And Exists('$(SilksongFolder)')" />
     <RemoveDir Directories="$(ThunderstoreDir)/temp;$(ThunderstoreDir)/dist" />
     <MakeDir Directories="$(ThunderstoreDir)/temp" />
     <Copy SourceFiles="@(Binaries)" DestinationFolder="$(ThunderstoreDir)/temp/%(Binaries.PackDir)" />
+    <Copy SourceFiles="@(Assets)" DestinationFolder="$(ThunderstoreDir)/temp/%(Assets.PackDir)" />
     <Exec Command="dotnet tool restore" />
     <Exec Command="dotnet tcli build --config-path &quot;$(ThunderstoreDir)/thunderstore.toml&quot; --package-name &quot;$(AssemblyTitle)&quot; --package-version $(Version)" StandardOutputImportance="High" StandardErrorImportance="High" />
   </Target>

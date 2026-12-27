@@ -1,12 +1,13 @@
-﻿using DanielSteginkUtils.ExternalFiles;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Reflection;
 using TeamCherry.Localization;
 using UnityEngine;
 
 namespace WishUtil
 {
+    /// <summary>
+    /// Enum representing each of the in-game Wish types
+    /// </summary>
     public enum QuestTypeEnum
     {
         Wayfarer,
@@ -21,7 +22,10 @@ namespace WishUtil
         Steel,
         Catch
     }
-            
+
+    /// <summary>
+    /// Helper class for getting Wish types
+    /// </summary>
     public static class GetQuestType
     {
         /// <summary>
@@ -46,6 +50,11 @@ namespace WishUtil
             { QuestTypeEnum.Steel, new Color(0.750f, 0.750f, 0.750f) },
             { QuestTypeEnum.Catch, new Color(0.408f, 0.859f, 0.846f) },
         };
+
+        /// <summary>
+        /// Asset Bundle containing the sprite icons for each Wish type
+        /// </summary>
+        internal static AssetBundle bundle;
 
         /// <summary>
         /// Gets a template quest type
@@ -96,7 +105,6 @@ namespace WishUtil
         /// <summary>
         /// Builds the template quest types and stores them so GetType can easily reference them
         /// </summary>
-        /// <returns></returns>
         internal static void BuildQuestTypes()
         {
             foreach (QuestTypeEnum value in (QuestTypeEnum[])Enum.GetValues(typeof(QuestTypeEnum)))
@@ -105,11 +113,13 @@ namespace WishUtil
                 //WishUtil.instance.Log($"Building type for {typeName}");
 
                 LocalisedString name = new LocalisedString($"Mods.{WishUtil.Id}", $"TYPE_NAME_{typeName}");
-                Assembly assembly = Assembly.GetExecutingAssembly();
-                Sprite? icon = GetSprite.GetLocalSprite($"WishUtil.Resources.{typeName}.Icon.png", assembly);
-                Sprite? iconGlow = GetSprite.GetLocalSprite($"WishUtil.Resources.{typeName}.Glow.png", assembly);
-                Sprite? iconLarge = GetSprite.GetLocalSprite($"WishUtil.Resources.{typeName}.Large.png", assembly);
-                Sprite? iconLargeGlow = GetSprite.GetLocalSprite($"WishUtil.Resources.{typeName}.Large_Glow.png", assembly);
+
+                string assetPrefix = $"assets/{typeName.ToLower()}";
+                Sprite? icon = bundle.LoadAsset<Sprite>($"{assetPrefix}/icon.png");
+                Sprite? iconGlow = bundle.LoadAsset<Sprite>($"{assetPrefix}/glow.png");
+                Sprite? iconLarge = bundle.LoadAsset<Sprite>($"{assetPrefix}/large.png");
+                Sprite? iconLargeGlow = bundle.LoadAsset<Sprite>($"{assetPrefix}/large_glow.png");
+
                 Color textColor = typeColors[value];
 
                 QuestType type = QuestType.Create(name, icon, textColor, iconLarge, iconLargeGlow, iconGlow);

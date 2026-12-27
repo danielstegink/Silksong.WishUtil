@@ -1,8 +1,10 @@
-﻿namespace WishUtil.Test
+﻿using UnityEngine;
+
+namespace WishUtil.Test
 {
     internal static class TestData
     {
-        internal static bool testMode = false;
+        internal static bool testMode = true;
 
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
         internal static DeliveryTest deliveryTest;

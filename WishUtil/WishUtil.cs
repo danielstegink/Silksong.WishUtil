@@ -1,5 +1,6 @@
 using BepInEx;
 using HarmonyLib;
+using System.Reflection;
 using UnityEngine;
 using WishUtil.Test;
 
@@ -24,9 +25,16 @@ public partial class WishUtil : BaseUnityPlugin
         Harmony harmony = new Harmony(Id);
         harmony.PatchAll();
 
+        // Load asset bundle
+        string localPath = Assembly.GetExecutingAssembly().Location;
+        string parentFolder = new System.IO.FileInfo(localPath).DirectoryName;
+        GetQuestType.bundle = AssetBundle.LoadFromFile(System.IO.Path.Combine(parentFolder, "assets/questIcons"));
+
+        // Build quest types
         GetQuestType.BuildQuestTypes();
         Log("Quest Type templates constructed");
 
+        // If in test mode, add test variants of each default Wish type
         if (TestData.testMode)
         {
             TestData.deliveryTest = ScriptableObject.CreateInstance<DeliveryTest>();

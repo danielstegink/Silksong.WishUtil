@@ -2,6 +2,9 @@
 
 namespace WishUtil
 {
+    /// <summary>
+    /// Stores custom Wishes for ease of reference
+    /// </summary>
     public static class QuestData
     {
         /// <summary>

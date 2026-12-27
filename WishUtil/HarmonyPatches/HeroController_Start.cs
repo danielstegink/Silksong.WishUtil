@@ -61,7 +61,7 @@ namespace WishUtil.HarmonyPatches
                         {
                             PlayerData.instance.QuestCompletionData.SetData(quest.name, data);
                             quest.Completion = data;
-                            WishUtil.instance.Log($"QuestCompletionData reset for {quest.name}");
+                            //WishUtil.instance.Log($"QuestCompletionData reset for {quest.name}");
                         }
                     }
                     else

@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace WishUtil
 {
+    /// <summary>
+    /// Template for creating custom Wish types
+    /// </summary>
     public abstract class CustomQuest : FullQuestBase
     {
         /// <summary>
@@ -56,6 +59,9 @@ namespace WishUtil
             };
         }
 
+        /// <summary>
+        /// Setting not currently handled. Default set to prevent crashes
+        /// </summary>
         public override bool IsHidden => false;
 
         /// <summary>
